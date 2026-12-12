@@ -1,0 +1,709 @@
+ПЛАН РАЗРАБОТКИ ПО ДНЯМ (ВЕРСИЯ ДЛЯ НОВИЧКА)
+30 дней, с нуля до играбельного прототипа
+Важно перед стартом: этот план рассчитан на 1–2 часа в день. Если у тебя есть больше времени — проходи несколько дней за раз. Если меньше — не страшно, растяни. Главное — не пропускай этап тестирования после каждого дня, где есть код.
+
+НЕДЕЛЯ 1: ОСВОЙСЯ И СОБЕРИ БОЛВАНКУ
++День 1 — Установка и первые шаги
+Что делаешь:
+
+Скачай Roblox Studio (если ещё нет).
+
+Открой пустой Baseplate.
+
+Найди окно Explorer (справа) и Properties (внизу справа).
+
+Создай Part: нажми + на Workspace → выбери Part.
+
+В Properties поменяй Name на TestPart, поставь Anchored = true.
+
+Наведи на TestPart → + → Script. Внутри напиши:
+
+lua
+print("Привет, это мой первый скрипт")
+Нажми Play (F5). Открой Output (View → Output). Ты должен увидеть сообщение.
+
+Учебный материал:
+
+Официальный туториал Roblox по созданию скрипта: create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script 
+
+Видео на YouTube: ищи "Roblox Studio первый скрипт для начинающих" (русскоязычных много).
+
+Результат дня: ты знаешь, где писать код и как увидеть результат.
+
++День 2 — Переменные и свойства
+Что делаешь:
+
+В том же скрипте удали print и напиши:
+
+lua
+local part = workspace.TestPart
+part.Color = Color3.fromRGB(255, 0, 0)  -- красный
+part.Transparency = 0.5                  -- полупрозрачный
+Нажми Play. Part стал красным и полупрозрачным.
+
+Поменяй значения, поэкспериментируй.
+
+Что учишь: local создаёт переменную, workspace.TestPart — это ссылка на объект, свойства меняются через точку.
+
+Учебный материал:
+
+Официальный гайд по переменным: create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script (раздел Variables) 
+
+Результат дня: понимаешь, что такое переменная и как менять свойства объекта.
+
++День 3 — Функции и циклы
+Что делаешь:
+
+Напиши скрипт, который мигает Part'ом:
+
+lua
+local part = workspace.TestPart
+
+while true do
+    part.Transparency = 1
+    task.wait(1)
+    part.Transparency = 0
+    task.wait(1)
+end
+Запусти. Part мигает каждую секунду.
+
+Важно: task.wait(1) обязателен, иначе игра зависнет.
+
+Что учишь: while true do — бесконечный цикл, task.wait() — пауза.
+
+Учебный материал:
+
+Официальный туториал по циклам: create.roblox.com/docs/tutorials/fundamentals/coding-4/repeat-code-with-while-loops 
+
+Видео: "Roblox Studio циклы while для начинающих"
+
+Результат дня: понимаешь циклы и паузы.
+
++День 4 — Собираем первый коридор
+Что делаешь:
+
+Удали TestPart (или оставь, не мешает).
+
+Создай пол: Part, растяни на 50 studs в длину, 10 в ширину. Anchored = true, Material = Concrete.
+
+Создай стены: две Part'а по бокам, высота 12 studs.
+
+Создай потолок: Part сверху.
+
+Назови всё понятно: Floor, WallLeft, WallRight, Ceiling. Сложи в папку Corridor (правый клик на Workspace → Insert Object → Folder).
+
+Учебный материал:
+
+Основы строительства в Roblox Studio: create.roblox.com/docs/tutorials → раздел "Intro to Studio".
+
+Видео: "Roblox Studio как построить комнату" (рус.).
+
+Результат дня: у тебя есть коридор, по которому можно ходить.
+
++День 5 — Освещение и атмосфера
+Что делаешь:
+
+Выдели Lighting в Explorer.
+
+В Properties поменяй:
+
+Technology = Future
+
+Ambient = тёмно-синий (нажми на цвет, выбери примерно #1a1a2e)
+
+Brightness = 0.5
+
+ClockTime = 0 (ночь)
+
+Добавь точечный свет в коридор: создай Part, назови CeilingLight, Anchored = true, CanCollide = false, Transparency = 1.
+
+Внутри Part создай PointLight (наведи → + → PointLight).
+
+В Properties PointLight: Brightness = 2, Range = 20, Color = тёплый жёлтый.
+
+Учебный материал:
+
+Официальный гайд по Lighting: create.roblox.com/docs/environment/lighting
+
+Японский гайд с настройками тёмного освещения (картинки понятны без языка): tetraup.com/news_topics/column/roblox-studio-game-create 
+
+Результат дня: коридор выглядит мрачно и атмосферно.
+
++(?)День 6 — Мерцающая лампа
+Что делаешь:
+
+В CeilingLight (Part со светом) добавь Script.
+
+Напиши:
+
+lua
+local light = script.Parent.PointLight
+
+while true do
+    light.Brightness = 2
+    task.wait(math.random(2, 5))
+    light.Brightness = 0
+    task.wait(math.random(0.1, 0.3))
+end
+Запусти. Лампа мерцает случайно.
+
+Учебный материал:
+
+Тот же туториал по циклам 
+
+math.random — гугли "Roblox math.random" или смотри в официальном Luau reference.
+
+Результат дня: атмосфера стала живее.
+
+(?)День 7 — Отдых и проверка
+Пройди по коридору в Play-режиме. Ощущение: страшно? Если нет — добавь тумана:
+
+Выдели Lighting → в Properties FogEnd = 50, FogColor = тёмно-серый.
+
+Материал для вдохновения:
+
+YouTube: "Roblox horror atmosphere tutorial"
+
+НЕДЕЛЯ 2: ШКАЛА ШУМА — СЕРДЦЕ ИГРЫ
++(?)День 8 — Создаём UI-шкалу
+Что делаешь:
+
+В Explorer найди StarterGui. Правый клик → Insert Object → ScreenGui. Назови NoiseUI.
+
+Внутри NoiseUI создай Frame: Name = BarBackground, Size = {0.3, 0}, {0.05, 0}, Position = {0.7, 0}, {0.05, 0} (правый верхний угол), BackgroundColor = тёмно-серый.
+
+Внутри BarBackground создай ещё один Frame: Name = BarFill, Size = {0, 0}, {1, 0}, BackgroundColor = зелёный.
+
+В NoiseUI добавь LocalScript:
+
+lua
+local barFill = script.Parent.BarBackground.BarFill
+barFill.Size = UDim2.new(0.5, 0, 1, 0)  -- 50% для теста
+Запусти. Полоска заполнена наполовину.
+
+Учебный материал:
+
+Официальный гайд по UI: create.roblox.com/docs/ui
+
+Видео: "Roblox Studio UI для начинающих"
+
+Результат дня: у тебя есть визуальная шкала (пока статичная).
+
+(?)День 9 — Переменная шума (LocalScript)
+Что делаешь:
+
+В NoiseUI в LocalScript напиши:
+
+lua
+local player = game.Players.LocalPlayer
+local barFill = script.Parent.BarBackground.BarFill
+local noise = 0
+
+game:GetService("RunService").Heartbeat:Connect(function(dt)
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        local humanoid = char.Humanoid
+        if humanoid.MoveDirection.Magnitude > 0 then
+            if humanoid.WalkSpeed > 10 then
+                noise = math.min(noise + 15 * dt, 100)
+            else
+                noise = math.min(noise + 3 * dt, 100)
+            end
+        else
+            noise = math.max(noise - 10 * dt, 0)
+        end
+    end
+    barFill.Size = UDim2.new(noise / 100, 0, 1, 0)
+    if noise < 30 then
+        barFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    elseif noise < 60 then
+        barFill.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+    else
+        barFill.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    end
+end)
+Запусти. Бегай — полоска растёт и краснеет. Стой — падает.
+
+Что учишь: Heartbeat — событие каждый кадр, dt — время между кадрами, math.min/max — ограничение значений.
+
+Учебный материал:
+
+Официальный гайд по RunService: create.roblox.com/docs/reference/engine/classes/RunService
+
+Если непонятно — YouTube: "Roblox RunService Heartbeat"
+
+Результат дня: шкала шума работает в реальном времени.
+
+День 10 — Отправка шума на сервер
+Что делаешь:
+
+В ReplicatedStorage создай RemoteEvent, назови NoiseEvent.
+
+В LocalScript (из Дня 9) добавь в конце функции:
+
+lua
+game.ReplicatedStorage.NoiseEvent:FireServer(noise)
+В ServerScriptService создай Script:
+в
+lua
+game.ReplicatedStorage.NoiseEvent.OnServerEvent:Connect(function(player, noise)
+    print(player.Name .. " шум: " .. noise)
+end)
+Запусти. В Output видишь шум каждого игрока.
+
+Учебный материал:
+
+Официальный гайд по RemoteEvents: create.roblox.com/docs/scripting/events/remote
+
+Видео: "Roblox RemoteEvent для начинающих"
+
+Результат дня: сервер знает, кто шумит.
+
++День 11 — Создаём монстра-болванку
+Что делаешь:
+
+В Workspace создай модель: 3 Part'а (тело, голова, ноги) или используй готовый R15 из Rig Builder (плагин, вкладка Plugins).
+
+Если R15: наведи на модель → + → Humanoid (должен быть уже).
+
+Назови модель Monster.
+
+Создай в Workspace папку Waypoints. Внутри — 3 Part'а, назови WP1, WP2, WP3. Поставь их в разных концах коридора, Anchored = true, Transparency = 1, CanCollide = false.
+
+Учебный материал:
+
+Rig Builder: вкладка Plugins → Build Rig → R15.
+
+Если хочешь простую модель без Rig: YouTube "Roblox simple NPC model".
+
+Результат дня: у тебя есть монстр и точки патруля.
+
++День 12 — Патруль монстра
+Что делаешь:
+
+В ServerScriptService создай Script MonsterAI:
+
+lua
+local monster = workspace.Monster
+local waypoints = workspace.Waypoints:GetChildren()
+local currentIndex = 1
+
+while true do
+    local target = waypoints[currentIndex]
+    monster.Humanoid:MoveTo(target.Position)
+    monster.Humanoid.MoveToFinished:Wait()
+    currentIndex = currentIndex % #waypoints + 1
+end
+Запусти. Монстр ходит по точкам.
+
+Учебный материал:
+
+Официальный гайд по Humanoid: MoveTo: create.roblox.com/docs/reference/engine/classes/Humanoid
+
+Видео: "Roblox NPC MoveTo tutorial"
+
+Результат дня: монстр патрулирует.
+
+(?)День 13 — Реакция на шум
+Что делаешь:
+
+В MonsterAI добавь перед циклом:
+
+lua
+local noiseLevels = {}
+
+game.ReplicatedStorage.NoiseEvent.OnServerEvent:Connect(function(player, noise)
+    noiseLevels[player] = noise
+end)
+Внутри while true do добавь после currentIndex:
+
+lua
+    -- Проверка шума
+    for player, noise in pairs(noiseLevels) do
+        if noise > 60 then
+            local char = player.Character
+            if char then
+                monster.Humanoid:MoveTo(char.HumanoidRootPart.Position)
+                monster.Humanoid.MoveToFinished:Wait()
+            end
+        end
+    end
+Запусти в 2 клиента (Test → Players → 2). Один бегает — монстр идёт к нему.
+
+Что учишь: pairs — цикл по таблице, проверка условий.
+
+Учебный материал:
+
+Официальный гайд по tables: create.roblox.com/docs/luau/tables
+
+Видео: "Roblox pairs ipairs"
+
+Результат дня: МОНСТР РЕАГИРУЕТ НА ШУМ. Это ядро игры.
+
+День 14 — Отдых и тест
+Пройди по коридору с другом (или в 2 клиента). Ощущение: страшно бегать, когда монстр идёт?
+
+Если монстр слишком быстрый — уменьши WalkSpeed в Properties модели.
+
+НЕДЕЛЯ 3: ЖИЛОЙ СЕКТОР
+День 15 — Блокаут кают
+Что делаешь:
+
+От коридора сделай 3 двери-проёма в стенах.
+
+За каждой — маленькая комната 8×8 studs.
+
+В каждой комнате: кровать (Part), стол (Part), стул (Part).
+
+Назови комнаты Cabin1, Cabin2, Cabin3.
+
+Материал:
+
+Если сложно с геометрией — используй Model из Toolbox (бесплатные ассеты): вкладка Toolbox → ищи "bed", "table". Но проверяй, что модели не вирусы (не вставляй скрипты из бесплатных моделей без проверки).
+
+Результат дня: есть 3 каюты.
+
+День 16 — Записка (первая)
+Что делаешь:
+
+В Cabin1 создай Part — маленький белый лист на столе. Назови Note1, Anchored = true.
+
+Внутри Part создай ProximityPrompt:
+
+ActionText = "Прочитать"
+
+ObjectText = "Записка"
+
+HoldDuration = 1
+
+В ServerScriptService создай Script:
+
+lua
+local note = workspace.Cabin1.Note1
+local prompt = note.ProximityPrompt
+
+prompt.Triggered:Connect(function(player)
+    -- Пока просто выводим в Output
+    print("Записка: Оно не любит, когда говорят.")
+end)
+Запусти. Подойди, зажми E — в Output появится текст.
+
+Учебный материал:
+
+Официальный гайд по ProximityPrompt: create.roblox.com/docs/reference/engine/classes/ProximityPrompt
+
+Видео: "Roblox ProximityPrompt tutorial"
+
+Результат дня: записки работают (пока в консоли).
+
+День 17 — Записка с UI
+Что делаешь:
+
+В StarterGui создай ScreenGui NoteUI.
+
+Внутри: Frame (полупрозрачный чёрный фон), TextLabel (текст записки), TextButton "Закрыть".
+
+NoteUI.Enabled = false в Properties.
+
+В Script из Дня 16 поменяй:
+
+lua
+prompt.Triggered:Connect(function(player)
+    local gui = player.PlayerGui:WaitForChild("NoteUI")
+    gui.Enabled = true
+    gui.Frame.TextLabel.Text = "Оно не любит, когда говорят."
+end)
+В NoteUI добавь LocalScript:
+
+lua
+script.Parent.Frame.TextButton.MouseButton1Click:Connect(function()
+    script.Parent.Enabled = false
+end)
+Запусти. Записка открывается и закрывается.
+
+Учебный материал:
+
+Официальный гайд по PlayerGui: create.roblox.com/docs/reference/engine/classes/PlayerGui
+
+Видео: "Roblox GUI button click"
+
+Результат дня: записки показываются красиво.
+
+День 18 — Головоломка с предохранителями
+Что делаешь:
+
+Создай 3 Part'а-предохранителя в разных местах (один — в каюте с монстром). Назови Fuse1, Fuse2, Fuse3. Дай каждому ProximityPrompt "Подобрать".
+
+Создай Part FuseBox в конце коридора, ProximityPrompt "Вставить предохранители".
+
+Script:
+
+lua
+local fuses = {workspace.Fuse1, workspace.Fuse2, workspace.Fuse3}
+local collected = 0
+local fuseBox = workspace.FuseBox
+
+for _, fuse in ipairs(fuses) do
+    fuse.ProximityPrompt.Triggered:Connect(function(player)
+        fuse:Destroy()
+        collected = collected + 1
+        print("Предохранителей: " .. collected)
+    end)
+end
+
+fuseBox.ProximityPrompt.Triggered:Connect(function(player)
+    if collected >= 3 then
+        print("Питание включено!")
+    else
+        print("Нужно 3 предохранителя. У тебя: " .. collected)
+    end
+end)
+Запусти. Собери все, вставь.
+
+Результат дня: головоломка работает.
+
+День 19 — Свет включается
+Что делаешь:
+
+Добавь в коридор PointLight (как в День 5), но Brightness = 0.
+
+В Script Дня 18 в if collected >= 3 then добавь:
+
+lua
+        for _, light in ipairs(workspace:GetDescendants()) do
+            if light:IsA("PointLight") then
+                light.Brightness = 2
+            end
+        end
+Запусти. После сборки предохранителей свет включается.
+
+Результат дня: визуальная награда за головоломку.
+
+День 20 — Звук шагов (атмосфера)
+Что делаешь:
+
+Найди бесплатный звук шагов в Toolbox (Sound → ищи "footstep") или загрузи свой.
+
+В StarterCharacterScripts (внутри StarterPlayer) создай LocalScript:
+
+lua
+local char = script.Parent
+local humanoid = char:WaitForChild("Humanoid")
+local sound = Instance.new("Sound")
+sound.SoundId = "rbxassetid://ТВОЙ_ID"  -- вставь ID
+sound.Parent = char.HumanoidRootPart
+
+humanoid.Running:Connect(function(speed)
+    if speed > 0 then
+        if not sound.IsPlaying then
+            sound:Play()
+        end
+    else
+        sound:Stop()
+    end
+end)
+Запусти. Шаги слышны.
+
+Учебный материал:
+
+Официальный гайд по Sound: create.roblox.com/docs/reference/engine/classes/Sound
+
+Где брать ID: в Toolbox наведи на звук → правый клик → Copy Asset ID.
+
+Результат дня: атмосфера стала глубже.
+
+День 21 — Отдых
+Пройди уровень. Проверь: монстр не застревает? Свет работает? Записки читаются?
+
+НЕДЕЛЯ 4: ДОВОДКА И РЕЛИЗ ПРОТОТИПА
+День 22 — Второй уровень (лаборатория)
+Что делаешь:
+
+Скопируй коридор из Недели 1 (выдели всё → Ctrl+D).
+
+Перемести в сторону, назови LabCorridor.
+
+Добавь 2 комнаты: Archive (стеллажи) и AcousticLab (пустая комната с микрофонами).
+
+Результат дня: есть второй уровень-болванка.
+
+День 23 — NPC Соколова (диалог)
+Что делаешь:
+
+В Archive поставь R15-модель, назови DrSokolova.
+
+ProximityPrompt "Поговорить".
+
+Script:
+
+lua
+local npc = workspace.Archive.DrSokolova
+local prompt = npc.ProximityPrompt
+
+local dialogues = {
+    "Вы... живые? Говорите тише.",
+    "Оно повсюду. Оно слушает стены.",
+    "Мы изучали зону, где звук исчезает.",
+    "Все мои коллеги... теперь часть его хора."
+}
+
+prompt.Triggered:Connect(function(player)
+    for i, text in ipairs(dialogues) do
+        print(text)
+        task.wait(2)
+    end
+end)
+Запусти. Подойди, нажми E — в Output идут реплики с паузами.
+
+Результат дня: NPC говорит.
+
+День 24 — Финал: кнопка выхода
+Что делаешь:
+
+В конце второго уровня создай Part ExitButton с ProximityPrompt "Активировать".
+
+Script:
+
+lua
+workspace.ExitButton.ProximityPrompt.Triggered:Connect(function(player)
+    -- Телепорт наверх (создай Part SpawnPoint наверху)
+    local spawn = workspace.SpawnPoint
+    player.Character.HumanoidRootPart.CFrame = spawn.CFrame + Vector3.new(0, 5, 0)
+end)
+Запусти. Нажал — телепортировался.
+
+Результат дня: есть конец уровня.
+
+День 25 — Тест с другом
+Что делаешь:
+
+Опубликуй игру: File → Publish to Roblox.
+
+Настройки: Game Settings → Permissions → Public (или Friends Only для теста).
+
+Позови друга или зайди с другого аккаунта.
+
+Пройди уровень вдвоём. Запиши проблемы:
+
+Монстр тупит?
+
+Шум не работает у второго игрока?
+
+Что-то лагает?
+
+Учебный материал:
+
+Официальный гайд по публикации: create.roblox.com/docs/production/publishing/publish-games-and-places 
+
+Результат дня: список багов.
+
+День 26 — Фикс багов
+Исправь то, что нашёл в День 25. Обычно это:
+
+Монстр застревает → добавь больше waypoints.
+
+Шум второго игрока не отправляется → проверь, что RemoteEvent работает для всех.
+
+Лаги → уменьши количество Part'ов или включи StreamingEnabled в Workspace.
+
+День 27 — Звук и музыка
+Что делаешь:
+
+Добавь фоновую музыку в SoundService:
+
+Sound, Looped = true, Volume = 0.3.
+
+SoundId — найди в Toolbox "horror ambient".
+
+Добавь звук сердцебиения в SoundService, но Playing = false.
+
+Включи его, когда шум > 60:
+
+lua
+-- В LocalScript шкалы шума
+local heartbeat = game.SoundService:WaitForChild("Heartbeat")
+if noise > 60 and not heartbeat.IsPlaying then
+    heartbeat:Play()
+elseif noise <= 60 and heartbeat.IsPlaying then
+    heartbeat:Stop()
+end
+Результат дня: атмосфера на уровне.
+
+День 28 — Обложка и описание
+Что делаешь:
+
+Сделай скриншот в игре (F12 в Play-режиме, сохрани).
+
+Game Settings → Icon → загрузи скриншот.
+
+Описание:
+
+Спустись на станцию «Полюс-9». Не шуми. Оно слушает.
+Хоррор-стелс для 1–4 игроков. Найди выход. Не издай ни звука.
+
+Теги: Horror, Co-op, Stealth, Story.
+
+День 29 — Финальный плейтест
+Пройди сам 2–3 раза. Проверь все механики:
+
+□ Шкала шума работает
+□ Монстр реагирует
+□ Предохранители собираются
+□ Свет включается
+□ Записки читаются
+□ NPC говорит
+□ Кнопка выхода телепортирует
+День 30 — Релиз
+File → Publish to Roblox.
+
+Скопируй ссылку.
+
+Пост в:
+
+r/robloxgamedev (Reddit)
+
+Discord-серверы по Roblox (ищи "Roblox horror community")
+
+Свои соцсети.
+
+Напиши: "Сделал хоррор про тишину. Буду рад фидбеку."
+
+ЧТО ДАЛЬШЕ (после 30 дней)
+У тебя есть играбельный прототип. Дальше можно:
+
+Добавить второй уровень (лаборатории) полностью.
+
+Сделать «Тихий этаж» с генератором.
+
+Добавить кооператив (общий шум, спасение).
+
+Улучшить модели и анимации.
+
+Но не начинай новое, пока не покажешь прототип 3–5 людям. Фидбек важнее фич.
+
+ГДЕ УЧИТЬСЯ (все ссылки в одном месте)
+Официальные (бесплатно, на английском)
+Тема	Ссылка
+Основы скриптинга	create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script 
+Циклы	create.roblox.com/docs/tutorials/fundamentals/coding-4/repeat-code-with-while-loops 
+Luau (язык)	create.roblox.com/docs/scripting 
+UI	create.roblox.com/docs/ui
+RemoteEvents	create.roblox.com/docs/scripting/events/remote
+Публикация	create.roblox.com/docs/production/publishing/publish-games-and-places 
+YouTube (русскоязычные каналы, ищи по названиям)
+"Roblox Studio для начинающих" — общие основы
+
+"Roblox скрипты урок" — конкретные механики
+
+"Roblox хоррор туториал" — атмосфера и монстры
+
+Книга на русском (если хочешь structured learning)
+Корягин А.В. «Создание хоррор-игр в Роблокс. Гайд для начинающих» — выходит в 2026, но уже доступна для предзаказа. Покрывает сюжет, уровни, Luau, атмосферу, кат-сцены .
+
+Discord-сообщества
+Официальный Roblox DevForum: devforum.roblox.com
+
+Ищи русскоязычные серверы по запросу "Roblox разработка" в Discord.
+
+Этот план можно скопировать в Word/Google Docs. Если застрянешь на конкретном дне — напиши, разберём подробнее.
+
